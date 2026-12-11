@@ -1,0 +1,6 @@
+{
+  "name": "ReminisceSG",
+  "description": "An AI-powered conversation companion helping volunteers in Singapore connect naturally and meaningfully with older adults.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
