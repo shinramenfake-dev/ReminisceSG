@@ -2,7 +2,6 @@ import type {
   ConversationProfile,
   ConversationSettingOption,
   ConversationStyleOption,
-  EraOption,
   PreferredLanguageOption,
 } from '../types';
 
@@ -11,29 +10,7 @@ export const LANGUAGE_OPTIONS: PreferredLanguageOption[] = [
   'Mandarin Chinese',
   'Malay',
   'Tamil',
-  'Hokkien',
-  'Cantonese',
-  'Teochew',
   'Other',
-];
-
-export const DIALECT_LANGUAGES: PreferredLanguageOption[] = [
-  'Hokkien',
-  'Cantonese',
-  'Teochew',
-];
-
-export const MOTHER_TONGUE_LANGUAGES: PreferredLanguageOption[] = [
-  'Mandarin Chinese',
-  'Malay',
-  'Tamil',
-];
-
-export const ERA_OPTIONS: EraOption[] = [
-  '1950s Kampong & Post-War Era',
-  '1960s Independence & Amusement Parks',
-  '1970s Early HDB & Rediffusion',
-  '1980s',
 ];
 
 export const INTEREST_OPTIONS: string[] = [
@@ -96,7 +73,6 @@ export const STYLE_OPTIONS: {
 export const DEFAULT_PROFILE: ConversationProfile = {
   language: 'English',
   customLanguage: '',
-  era: '',
   interests: [],
   topics: [],
   topicsToAvoid: '',

@@ -1,11 +1,8 @@
 import { useState, type FormEvent, type KeyboardEvent } from 'react';
 import { AlertCircle, Check, Loader2, Plus, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import {
-  DIALECT_LANGUAGES,
-  ERA_OPTIONS,
   INTEREST_OPTIONS,
   LANGUAGE_OPTIONS,
-  MOTHER_TONGUE_LANGUAGES,
   SETTING_OPTIONS,
   STYLE_OPTIONS,
   TOPIC_OPTIONS,
@@ -160,7 +157,7 @@ export function ProfileForm({
           <div
             role="radiogroup"
             aria-label="Preferred language"
-            className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"
           >
             {LANGUAGE_OPTIONS.map((lang) => {
               const selected = profile.language === lang;
@@ -188,18 +185,6 @@ export function ProfileForm({
             })}
           </div>
 
-          {DIALECT_LANGUAGES.includes(profile.language) && (
-            <p className="text-xs sm:text-sm text-[#3E5746] bg-[#EEF3EF] border border-[#D4E0D7] rounded-xl px-3.5 py-2.5 leading-relaxed">
-              Phonetic helper included: Each starter will show a simple {profile.language} phrase with Romanized pronunciation and an English translation so you can say it warmly—even if you mainly speak English. For longer dialect conversations, check with centre staff or a bilingual volunteer.
-            </p>
-          )}
-
-          {MOTHER_TONGUE_LANGUAGES.includes(profile.language) && (
-            <p className="text-xs sm:text-sm text-[#3E5746] bg-[#EEF3EF] border border-[#D4E0D7] rounded-xl px-3.5 py-2.5 leading-relaxed">
-              Phonetic helper included: Each starter will also include an easy-to-read Romanized pronunciation helper and English translation below the question.
-            </p>
-          )}
-
           {profile.language === 'Other' && (
             <div className="pt-2 space-y-3">
               <div className="space-y-1.5">
@@ -219,55 +204,15 @@ export function ProfileForm({
                     setValidationError(null);
                     onChange({ ...profile, customLanguage: e.target.value });
                   }}
-                  placeholder="e.g., Hainanese, Hakka, Tagalog"
+                  placeholder="e.g., Hokkien, Cantonese, Teochew, Tagalog"
                   className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-xl text-[#232524] placeholder:text-[#545955]/60 focus:outline-none focus:border-[#4F6D58] focus:ring-2 focus:ring-[#4F6D58]/20"
                 />
               </div>
               <p className="text-xs sm:text-sm text-[#8F4D32] bg-[#FBF3EE] border border-[#EDD7CA] rounded-xl px-3.5 py-2.5 leading-relaxed">
-                Honest note on dialects: ReminisceSG cannot reliably generate natural written phrases in every dialect (such as Hakka or Hainanese). If an unsupported dialect is requested, we will clearly note this limitation and prepare warm, clear English suggestions instead.
+                Honest note on dialects: ReminisceSG cannot reliably generate natural written phrases in every dialect (such as Hokkien, Teochew, Cantonese, or Hakka). If a dialect is requested, we will clearly note this limitation and prepare clear, warm English suggestions instead so nothing sounds unnatural or inaccurate.
               </p>
             </div>
           )}
-        </section>
-
-        {/* Optional Era Selector */}
-        <section className="bg-white rounded-2xl border border-[#E5DDD0] p-6 sm:p-7 space-y-4">
-          <div className="space-y-1">
-            <h2 className="font-display text-xl font-semibold text-[#232524]">
-              Era they grew up in <span className="text-sm font-sans font-normal text-[#545955]">(Optional)</span>
-            </h2>
-            <p className="text-sm text-[#545955]">
-              Helps weave in specific 1950s–1980s Singapore touches like Kacang Puteh, Rediffusion radio, or old playgrounds—without assuming their personal past.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            {ERA_OPTIONS.map((eraOption) => {
-              const selected = profile.era === eraOption;
-              return (
-                <button
-                  key={eraOption}
-                  type="button"
-                  aria-pressed={selected}
-                  disabled={isLoading}
-                  onClick={() =>
-                    onChange({
-                      ...profile,
-                      era: selected ? '' : eraOption,
-                    })
-                  }
-                  className={`px-3.5 py-2 rounded-xl text-sm font-medium border transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 ${
-                    selected
-                      ? 'bg-[#4F6D58] text-white border-[#4F6D58]'
-                      : 'bg-[#FAF7F2] text-[#232524] border-[#E5DDD0] hover:bg-[#F3EDE3]'
-                  }`}
-                >
-                  {selected && <Check className="w-3.5 h-3.5 shrink-0" />}
-                  <span>{eraOption}</span>
-                </button>
-              );
-            })}
-          </div>
         </section>
 
         {/* Field 2: Interests and hobbies */}

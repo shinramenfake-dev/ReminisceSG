@@ -81,7 +81,7 @@ export function formatGuideAsPlainText(
 
   const lines: string[] = [
     'ReminisceSG — Conversation Guide',
-    `Setting: ${settingLabel} | Language: ${profile.language === 'Other' ? guide.effectiveLanguage : profile.language}${profile.era ? ` | Era: ${profile.era}` : ''} | Style: ${profile.style}`,
+    `Setting: ${settingLabel} | Language: ${guide.effectiveLanguage} | Style: ${profile.style}`,
     '',
   ];
 
@@ -93,11 +93,6 @@ export function formatGuideAsPlainText(
   guide.starters.forEach((starter) => {
     lines.push(`${starter.id}. ${starter.topicLabel}`);
     lines.push(`   Main question: ${starter.mainQuestion}`);
-    if (starter.phoneticHelper) {
-      lines.push(
-        `   Pronunciation helper: "${starter.phoneticHelper.phoneticPhrase}" — ${starter.phoneticHelper.englishTranslation}`
-      );
-    }
     lines.push('   Follow-up questions:');
     starter.followUpQuestions.forEach((fq) => {
       lines.push(`   - ${fq}`);

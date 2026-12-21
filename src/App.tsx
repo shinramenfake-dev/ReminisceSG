@@ -18,7 +18,6 @@ import {
   loadSavedGuides,
   saveGuideToStorage,
 } from './utils/storage';
-import { buildOfflineFallbackGuide } from './utils/offlineGuide';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>('home');
@@ -49,29 +48,18 @@ export default function App() {
     targetProfile: ConversationProfile,
     variationSeed?: string
   ): Promise<ConversationGuide> => {
-    let response: Response;
-    try {
-      response = await fetch('/api/generate-guide', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ profile: targetProfile, variationSeed }),
-      });
-    } catch {
-      const err = new Error(
-        'Unable to reach the ReminisceSG server. Please check your internet connection or refresh the page and try again.'
-      ) as Error & { status?: number };
-      err.status = 0;
-      throw err;
-    }
+    const response = await fetch('/api/generate-guide', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profile: targetProfile, variationSeed }),
+    });
 
     const data = await response.json().catch(() => null);
     if (!response.ok || !data?.guide) {
-      const err = new Error(
+      throw new Error(
         data?.error ||
-          'The AI service could not complete your request right now. Please wait a moment and try again.'
-      ) as Error & { status?: number };
-      err.status = response.status;
-      throw err;
+          'We could not generate the conversation guide right now. Please check your connection and try again.'
+      );
     }
     return data.guide as ConversationGuide;
   };
@@ -87,27 +75,11 @@ export default function App() {
       setActiveGuide(guide);
       setCurrentPage('guide');
     } catch (err) {
-      const status = (err as { status?: number })?.status;
-      // Only fall back to the clearly-labelled Curated Offline Starter Bank on network outage or temporary capacity (429/503)
-      if (status === 0 || status === 429 || status === 503 || status === 502) {
-        const offlineReason =
-          err instanceof Error
-            ? `${err.message} Showing ReminisceSG's curated Singapore conversation bank instead so you can still run your session.`
-            : undefined;
-        const offlineGuide = buildOfflineFallbackGuide(
-          submittedProfile,
-          offlineReason
-        );
-        setProfile(submittedProfile);
-        setActiveGuide(offlineGuide);
-        setCurrentPage('guide');
-      } else {
-        setGenerateError(
-          err instanceof Error
-            ? err.message
-            : 'We could not generate the conversation guide right now. Please try again.'
-        );
-      }
+      setGenerateError(
+        err instanceof Error
+          ? err.message
+          : 'We could not generate the conversation guide right now. Please try again.'
+      );
     } finally {
       setIsGenerating(false);
     }

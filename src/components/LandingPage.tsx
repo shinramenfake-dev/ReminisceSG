@@ -42,7 +42,7 @@ export function LandingPage({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
           <p className="text-sm font-medium text-[#4F6D58]">
-            For community &amp; student volunteers in Singapore
+            For student volunteers in Singapore
           </p>
 
           <h1
@@ -53,7 +53,7 @@ export function LandingPage({
           </h1>
 
           <p className="text-lg sm:text-xl text-[#232524]/90 leading-relaxed max-w-2xl font-normal">
-            Helping volunteers of all ages create meaningful connections with older adults, one conversation at a time.
+            Helping student volunteers create meaningful connections with older adults, one conversation at a time.
           </p>
 
           <p className="text-base text-[#545955] leading-relaxed max-w-xl">
@@ -122,7 +122,7 @@ export function LandingPage({
             Support that feels natural at the table
           </h2>
           <p className="text-sm text-[#545955]">
-            Built for community, youth &amp; adult volunteers · Respectful &amp; privacy-first
+            Built for 13–18 year old volunteers · Respectful &amp; privacy-first
           </p>
         </div>
 

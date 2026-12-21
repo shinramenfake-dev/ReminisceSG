@@ -16,10 +16,10 @@ export function AboutPage({ onStartConversation }: AboutPageProps) {
             About ReminisceSG
           </p>
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#232524] tracking-tight [text-wrap:balance]">
-            Helping volunteers bridge generations with warmth and respect.
+            Helping young volunteers bridge the generational gap with warmth and respect.
           </h1>
           <p className="text-base text-[#545955] leading-relaxed">
-            Whether you are a student, working adult, or community befriender, starting a natural conversation with an older adult at an Active Ageing Centre, community event, or nursing home can sometimes feel daunting—especially when a pause happens or you speak a different dialect.
+            Student volunteers aged 13–18 often care deeply about connecting with older adults in nursing homes and active ageing centres across Singapore, yet feel unsure how to start a natural conversation or what to say when a pause happens.
           </p>
           <p className="text-base text-[#545955] leading-relaxed">
             ReminisceSG offers gentle, culturally aware prompts rooted in everyday life—like neighbourhood walks, favourite hawker snacks, plants, music, and hobbies—so conversations feel like an easy chat rather than an interview.
@@ -55,13 +55,13 @@ export function AboutPage({ onStartConversation }: AboutPageProps) {
           </h2>
           <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#545955] leading-relaxed">
             <li>
-              A friendly conversation-support companion designed for volunteers of any age connecting with older adults.
+              A friendly conversation-support companion designed for student volunteers.
             </li>
             <li>
-              A way to prepare open-ended, pressure-free questions aligned with an older adult’s personal interests, era, and preferred language or dialect.
+              A way to prepare open-ended, pressure-free questions aligned with an older adult’s personal interests and preferred language.
             </li>
             <li>
-              A live-session backup when conversations go quiet, helping volunteers stay calm, warm, and attentive.
+              A live-session backup when conversations go quiet, helping students stay calm and attentive.
             </li>
           </ul>
         </article>
