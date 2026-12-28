@@ -13,7 +13,7 @@ export function Footer({ onNavigate }: FooterProps) {
             ReminisceSG
           </p>
           <p className="text-sm text-[#545955] leading-relaxed">
-            ReminisceSG is an educational conversation-support prototype for student volunteers and is not a healthcare, diagnostic, or medical service. Always follow the policies and staff supervision of your volunteering organisation.
+            ReminisceSG is a community conversation-support prototype for volunteers connecting with older adults and is not a healthcare, diagnostic, or medical service. Always follow the policies and staff supervision of your volunteering organisation.
           </p>
         </div>
 

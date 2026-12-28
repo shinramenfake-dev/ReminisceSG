@@ -3,7 +3,16 @@ export type PreferredLanguageOption =
   | 'Mandarin Chinese'
   | 'Malay'
   | 'Tamil'
+  | 'Hokkien'
+  | 'Cantonese'
+  | 'Teochew'
   | 'Other';
+
+export type EraOption =
+  | '1950s Kampong & Post-War Era'
+  | '1960s Independence & Amusement Parks'
+  | '1970s Early HDB & Rediffusion'
+  | '1980s';
 
 export type ConversationSettingOption =
   | 'Nursing home'
@@ -21,6 +30,7 @@ export type ConversationStyleOption =
 export interface ConversationProfile {
   language: PreferredLanguageOption;
   customLanguage: string;
+  era?: EraOption | '';
   interests: string[];
   topics: string[];
   topicsToAvoid: string;
@@ -30,10 +40,16 @@ export interface ConversationProfile {
   additionalGuidance: string;
 }
 
+export interface PhoneticHelper {
+  phoneticPhrase: string;
+  englishTranslation: string;
+}
+
 export interface ConversationStarter {
   id: number;
   topicLabel: string;
   mainQuestion: string;
+  phoneticHelper?: PhoneticHelper;
   followUpQuestions: string[];
   whySuitable: string;
 }
@@ -49,7 +65,10 @@ export interface ConversationGuide {
   createdAt: string;
   effectiveLanguage: string;
   languageNote?: string;
+  conflictNotice?: string;
   safetyBanner?: string;
+  isOfflineFallback?: boolean;
+  fallbackNotice?: string;
   starters: ConversationStarter[];
   alternativeTopics: AlternativeTopic[];
   volunteerTips: string[];
